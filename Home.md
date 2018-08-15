@@ -14,32 +14,20 @@ bot.connect(new DiscordChatProvider(process.env.DISCORD_BOT_TOKEN));
 bot.connect(new SlackChatProvider(process.env.SLACK_BOT_TOKEN));
 ```
 
+![And it lives!](https://i.imgur.com/zNPQ8kx.png)
+
 ## Flexible & Powerful
 If you can write it in Typescript or Javascript, NargieBot can bring it to life. Want to call a coworker a scruffy-looking nerf-herder every time he says the phrase "technical debt" in a public channel, but only if it's at the bottom of the hour? NargieBot has your back.
 
 ```typescript
-public class TechDebtResponder : IResponder
-{
-        public bool CanRespond(ResponseContext context)
-        {
-            return
-                Regex.IsMatch(context.Message.Text, "\btechnical debt\b") &&
-                context.Message.ChatHub.Type == SlackChatHubType.Channel &&
-                context.UserNameCache[context.Message.User] == "obnoxious coworker" &&
-                DateTime.Now.Minute > 30;
-        }
-
-        public BotMessage GetResponse(ResponseContext context)
-        {
-            return new BotMessage() {
-                Text = "God, " + context.Message.FormattedUser + ", you're such a scruffy-looking nerf-herder.";
-            }
-        }
-}
-
-export class VogGuideResponder implements IResponder {
+export class TechDebtResponder implements IResponder {
     public canRespond(context: ResponseContext): Promise<boolean> {
-        if (context.isBotMentioned && context.message.text.indexOf("technical debt") >= 0) {
+        if (
+            context.isBotMentioned && 
+            context.message.text.indexOf("technical debt") >= 0 &&
+            context.message.user.name === "overzealous coworker" &&
+            new Date().getMinutes() >= 30
+        ) {
             return Promise.resolve(true);
         }
 
