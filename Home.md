@@ -1,17 +1,21 @@
-# Welcome to MargieBot
-MargieBot is a simple bot framework for Slack, one of the coolest free chat and collaboration web applications around. MargieBot is written in C#.NET, and it's designed to make creating bots for Slack accessible to anyone who knows a little C# or VB and has a vision for bot interactions that are fun or helpful - sometimes even both.
+# Welcome to NargieBot
+NargieBot is a simple, flexible, and extensible framework that's designed to make building bots fast, easy, and fun. It comes out of the box with support for [Slack](https://slack.com) and [Discord](https://discordapp.com), but can be extended to work with almost any chat platform. MargieBot is written in Typescript, and it's designed to make creating bots for Slack accessible to anyone who knows a little Javascript or Typescript and has a vision for bot interactions that are fun or helpful - sometimes even both.
+
+NargieBot is a port (and massive improvement upon) another of my projects - [MargieBot](https://github.com/jammerware/margiebot).
 
 ## Programmer-intuitive
-MargieBot is designed to be easy to understand, quick to get started with, and fun to use.
+NargieBot is designed to be easy to understand, quick to get started with, and fun to use.
 
 ```typescript
-var myBot = new Bot();
-myBot.RespondsTo("Hi Margie").With("Hey, friend!");
-myBot.Connect("<your bot's slack API token>");
+const bot = Nargiebot.create();
+bot.respondsTo("Hello").with("Greetings, friend!");
+bot.connect(new DiscordChatProvider(process.env.DISCORD_BOT_TOKEN));
+// or Slack, if that's more your style
+bot.connect(new SlackChatProvider(process.env.SLACK_BOT_TOKEN));
 ```
 
 ## Flexible & Powerful
-If you can write it in Typescript or Javascript, MargieBot can bring it to life in Slack. Want to call a coworker a scruffy-looking nerf-herder every time he says the phrase "technical debt" in a public channel, but only if it's at the bottom of the hour? NargieBot has your back.
+If you can write it in Typescript or Javascript, NargieBot can bring it to life. Want to call a coworker a scruffy-looking nerf-herder every time he says the phrase "technical debt" in a public channel, but only if it's at the bottom of the hour? NargieBot has your back.
 
 ```typescript
 public class TechDebtResponder : IResponder
@@ -33,7 +37,23 @@ public class TechDebtResponder : IResponder
         }
 }
 
-myBot.Responders.Add(new TechDebtResponder());
+export class VogGuideResponder implements IResponder {
+    public canRespond(context: ResponseContext): Promise<boolean> {
+        if (context.isBotMentioned && context.message.text.indexOf("technical debt") >= 0) {
+            return Promise.resolve(true);
+        }
+
+        return Promise.resolve(false);
+    }
+
+    public getResponse(context: ResponseContext): Promise<OutgoingChatMessage> {
+        return Promise.resolve({
+            text: `God, ${}, you're such a scruffy-looking nerf-herder.`,
+        });
+    }
+}
+
+myBot.addResponders(new TechDebtResponder());
 ```
 
 To get started, check out our guide on configuring NargieBot's responses, our tips and tricks, or, if you're brand new to building chatbots, NargieBot from the ground up.
