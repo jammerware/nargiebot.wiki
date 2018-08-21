@@ -1,6 +1,6 @@
 This method of defining response behavior is highly limited, but the tradeoff is that the responders are super easy to create.
 
-```
+```typescript
 myBot.respondsTo("Heya").with("Heya, amigo!");
 ```
 Unsurprisingly, this does exactly what it says on the tin: Super simple syntactically sugar-like response
@@ -11,11 +11,11 @@ The default behavior stops your bot from rudely interrupting if users are "heya"
 
 ```typescript
 myBot
-    .RespondsTo("Heya")
-    .With("Heya, amigo!")
+    .respondsTo("Heya")
+    .with("Heya, amigo!")
     .evenIfNotMentioned();
 ```
 
 Notes about SFMEZSSRs
 - Unless the bool isRegex argument is passed to the .RespondsTo() method, the expression will be matched case-insensitively.
-- You can chain .With() calls when configuring this way to provide multiple responses to a specific expression (like this: `myBot.RespondsTo("Heya").With("Hey").With("Hi").With("How are ya?"))`. Your bot will choose a random expression if multiple responses are provided.
+- You can chain .With() calls when configuring this way to provide multiple responses to a specific expression (like this: `myBot.respondsTo("Heya").with("Hey").with("Hi").with("How are ya?"))`. Your bot will choose a random expression if multiple responses are provided.
