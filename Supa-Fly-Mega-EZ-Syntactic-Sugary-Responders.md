@@ -3,7 +3,9 @@ This method of defining response behavior is highly limited, but the tradeoff is
 ```typescript
 myBot.respondsTo("Heya").with("Heya, amigo!");
 ```
-Unsurprisingly, this does exactly what it says on the tin: Super simple syntactically sugar-like response
+Unsurprisingly, this does exactly what it says on the tin: 
+
+![Super simple syntactically sugar-like response](https://i.imgur.com/GRMrg5S.png)
 
 These responders listen case-insensitively, and by default, they only fire when you directly mention the bot:
 
