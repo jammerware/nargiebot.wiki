@@ -10,6 +10,8 @@ Unsurprisingly, this does exactly what it says on the tin:
 
 They only fire when you directly mention the bot:
 
+![Only if mentioned directly](https://i.imgur.com/2oSsBtL.png)
+
 The default behavior stops your bot from rudely interrupting if users are "heya"-ing each other and not intending to engage the bot. However, if you want the bot to be able to respond to the provided phrase even if it isn't directly mentioned, you can do so by appending `.evenIfNotMentioned()` to the end of the call like this:
 
 ```typescript
