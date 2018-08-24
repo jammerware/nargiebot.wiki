@@ -25,4 +25,4 @@ myBot
 
 # Notes about SFMEZSSRs
 - Unless the bool isRegex argument is passed to the .RespondsTo() method, the expression will be matched case-insensitively.
-- You can chain .With() calls when configuring this way to provide multiple responses to a specific expression (like this: `myBot.respondsTo("Heya").with("Hey").with("Hi").with("How are ya?"))`. Your bot will choose a random expression if multiple responses are provided.
+- You can chain `.with()` calls when configuring this way to provide multiple responses to a specific expression (like this: `myBot.respondsTo("Heya").with("Hey!").with("Hi.").with("How are ya?"))`. Your bot will choose a random response if multiple responses are provided.
