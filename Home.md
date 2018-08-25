@@ -44,6 +44,6 @@ export class TechDebtResponder implements IResponder {
 myBot.addResponders(new TechDebtResponder());
 ```
 
-To get started, check out our guide on configuring NargieBot's responses, our tips and tricks, or, if you're brand new to building chatbots, NargieBot from the ground up.
+To get started, check out our guide on [configuring NargieBot's responses](https://github.com/jammerware/nargiebot/wiki/Configuring-responders), our tips and tricks, or, if you're brand new to building chatbots, NargieBot from the ground up.
 
 Thanks for checking out NargieBot!
