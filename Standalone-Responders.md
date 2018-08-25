@@ -11,7 +11,8 @@ export class PatchNotesResponder implements IResponder
 
     public getResponse(context: ResponseContext): Promise<OutgoingChatMessage> {
     {
-        // note that this only works if your bot is defined in a node package launched with npm start
+        // this is just a random example of the kind of responder you might make using this method,
+        // but note that this version stuff only works if your bot is defined in a node package launched with npm start
         const version = process.env.npm_package_version;
         const patchNotes = require('./patch-notes.json');
 
