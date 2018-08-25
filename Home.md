@@ -17,7 +17,7 @@ bot.connect(new SlackChatProvider(process.env.SLACK_BOT_TOKEN));
 ![And it lives!](https://i.imgur.com/zNPQ8kx.png)
 
 ## Flexible & Powerful
-If you can write it in Typescript or Javascript, NargieBot can bring it to life. Want to call a coworker a scruffy-looking nerf-herder every time he says the phrase "technical debt" in a public channel, but only if it's at the bottom of the hour? NargieBot has your back.
+If you can write it in [Typescript](https://www.typescriptlang.org/) or Javascript, NargieBot can bring it to life. Want to call a coworker a scruffy-looking nerf-herder every time he says the phrase "technical debt" in a public channel, but only if it's at the bottom of the hour? NargieBot has your back.
 
 ```typescript
 export class TechDebtResponder implements IResponder {
