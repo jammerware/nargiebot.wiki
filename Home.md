@@ -1,5 +1,5 @@
 # Welcome to NargieBot
-NargieBot is a simple, flexible, and extensible framework that's designed to make building bots fast, easy, and fun. It comes out of the box with support for [Slack](https://slack.com) and [Discord](https://discordapp.com), but can be extended to work with almost any chat platform. MargieBot is written in Typescript, and it's designed to make creating bots for Slack accessible to anyone who knows a little Javascript or Typescript and has a vision for bot interactions that are fun or helpful - sometimes even both.
+NargieBot is a simple, flexible, and extensible framework that's designed to make building bots fast, easy, and fun. It comes out of the box with support for [Slack](https://slack.com) and [Discord](https://discordapp.com), but can be extended to work with almost any chat platform. MargieBot is written in [Typescript](https://www.typescriptlang.org/), and it's designed to make creating bots for Slack accessible to anyone who knows a little Javascript or Typescript and has a vision for bot interactions that are fun or helpful - sometimes even both.
 
 NargieBot is a port (and massive improvement upon) another of my projects - [MargieBot](https://github.com/jammerware/margiebot).
 
