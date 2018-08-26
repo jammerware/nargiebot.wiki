@@ -3,14 +3,12 @@ This method of configuring your bot is by far the most verbose, but if you're lo
 ```typescript
 import { IResponder, OutgoingChatMessage, ResponseContext } from 'nargiebot';
 
-export class PatchNotesResponder implements IResponder
-{
+export class PatchNotesResponder implements IResponder {
     public canRespond(context: ResponseContext): Promise<boolean> {
         return context.message.isBotMentioned && /what's new/.test(context.message.text);
     }
 
     public getResponse(context: ResponseContext): Promise<OutgoingChatMessage> {
-    {
         // this is just a random example of the kind of responder you might make using this method,
         // but note that this version stuff only works if your bot is defined in a node package launched with npm start
         const version = process.env.npm_package_version;
