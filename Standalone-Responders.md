@@ -1,5 +1,7 @@
 This method of configuring your bot is by far the most verbose, but if you're looking to make a slightly more sophisticated breed of bot, want a modular, reusable, and retestable responder, or if classes just make you feel warm inside, read on to learn the power of standalone responders.
 
+All it takes to build your own fully customizable responder is a class that implements the interface `IResponder`, which you'll find in Nargiebot's NPM package. Implement the two required methods `canRespond` and `getResponse`, and you're off to the races.
+
 ```typescript
 export class PatchNotesResponder implements IResponder {
     public canRespond(context: ResponseContext): Promise<boolean> {
@@ -22,8 +24,6 @@ export class PatchNotesResponder implements IResponder {
     }
 }
 ```
-
-All it takes to build your own fully customizable responder is a class that implements the interface `IResponder`, which you'll find in Nargiebot's NPM package. Implement the two required methods `canRespond` and `getResponse`, and you're off to the races.
 
 ![Don't you love it when your software tells your users what's been going on for you?](https://i.imgur.com/IwjMFZ5.png)
 
