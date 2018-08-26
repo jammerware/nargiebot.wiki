@@ -1,11 +1,9 @@
 This method of configuring your bot is by far the most verbose, but if you're looking to make a slightly more sophisticated breed of bot, want a modular, reusable, and retestable responder, or if classes just make you feel warm inside, read on to learn the power of standalone responders.
 
 ```typescript
-import { IResponder, OutgoingChatMessage, ResponseContext } from 'nargiebot';
-
 export class PatchNotesResponder implements IResponder {
     public canRespond(context: ResponseContext): Promise<boolean> {
-        return context.message.isBotMentioned && /what's new/.test(context.message.text);
+        return Promise.resolve(context.isBotMentioned && /what's new/.test(context.message.text));
     }
 
     public getResponse(context: ResponseContext): Promise<OutgoingChatMessage> {
@@ -20,14 +18,14 @@ export class PatchNotesResponder implements IResponder {
             responseText += `\n - ${note}`;
         }
 
-        return Promise.resolve({ text: responseText });
+        return Promise.resolve({ channelId: context.message.channelId, text: responseText });
     }
 }
 ```
 
 All it takes to build your own fully customizable responder is a class that implements the interface `IResponder`, which you'll find in Nargiebot's NPM package. Implement the two required methods `canRespond` and `getResponse`, and you're off to the races.
 
-Don't you love it when your software tells your users what's been going on for you?
+![Don't you love it when your software tells your users what's been going on for you?](https://i.imgur.com/IwjMFZ5.png)
 
 ## Notes about Standalone Responders
 - The argument context of type [ResponseContext](https://github.com/jammerware/nargiebot/blob/master/src/models/response-context.ts) is passed to both the `canRespond` and `getResponse` methods of your processor. It contains helpful state information about your bot and the details of the message triggering the evaluation. You can find more details on `ResponseContext` on the Tips & Tricks page.
