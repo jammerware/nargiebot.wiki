@@ -38,14 +38,14 @@ Don't you love it when your software tells your users what's been going on for y
 
 ```typescript
 const pseudoLambdaResponder = {
-    canRespond(context: ResponseContext) { 
-        return context.isBotMentioned;
+    canRespond: (context: ResponseContext) => {
+        return Promise.resolve(context.isBotMentioned);
     },
 
-    getResponse(context: ResponseContext) {
-        
-    }
-}
+    getResponse: (context: ResponseContext): Promise<OutgoingChatMessage> => {
+        return Promise.resolve({ channelId: context.message.channelId, text: "You rang?" });
+    },
+};
 
-myBot.addResponder(pseudoLambdaResponder);
+bot.addResponders(pseudoLambdaResponder);
 ```
