@@ -1,6 +1,5 @@
-# [Home](https://github.com/jammerware/nargiebot/wiki)
+# [Overview](https://github.com/jammerware/nargiebot/wiki)
 
-# Response behavior
-- [Configuring responders](https://github.com/jammerware/nargiebot/wiki/Configuring-responders)
+# [Response behavior](https://github.com/jammerware/nargiebot/wiki/Configuring-responders)
   - [Supa Fly Mega EZ Syntactic Sugary Responders](https://github.com/jammerware/nargiebot/wiki/Supa-Fly-Mega-EZ-Syntactic-Sugary-Responders)
   - [Standalone Responders](https://github.com/jammerware/nargiebot/wiki/Standalone-Responders)
