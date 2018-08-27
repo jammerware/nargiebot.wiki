@@ -36,7 +36,7 @@ export class TechDebtResponder implements IResponder {
 
     public getResponse(context: ResponseContext): Promise<OutgoingChatMessage> {
         return Promise.resolve({
-            text: `God, ${}, you're such a scruffy-looking nerf-herder.`,
+            text: `God, ${context.message.user.name}, you're such a scruffy-looking nerf-herder.`,
         });
     }
 }
