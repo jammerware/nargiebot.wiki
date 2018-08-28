@@ -15,4 +15,4 @@ bot.connect(new SlackChatProvider(process.env.SLACK_BOT_TOKEN));
 
 While the Nargiebot NPM package contains providers for Slack and Discord, you may find yourself in a situation wherein you want to connect to another service. If you do, you can write your own provider so that you and other Nargiebot fans can use the ease and flexibility of defining bot behavior that Nargiebot provides while still targeting the chat platform of your choice.
 
-To get started, take a look at how to [create a chat provider]().
+To get started, take a look at how to [create a chat provider](https://github.com/jammerware/nargiebot/wiki/Create-a-chat-provider).
