@@ -5,7 +5,7 @@ import { Nargiebot, SlackChatProvider } from 'nargiebot';
 
 const bot = Nargiebot.create();
 bot.respondsTo("Hello").with("Greetings, my friend!");
-// configure other responders
+// configure other responders that define your bot's behavior
 
 // when we're all ready, we instantiate the provider for the chat
 // service to which we want to connect and pass our credentials
